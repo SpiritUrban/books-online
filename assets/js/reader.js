@@ -15,6 +15,12 @@
         console.warn('[reader] Missing slug/page. Ensure body[data-slug][data-page].');
       }
   
+      if (body.hasAttribute('data-static-book')) {
+        wireControls({ slug, page });
+        wireHotkeys();
+        return;
+      }
+
       // Построить каркас
       buildSkeleton();
       
@@ -187,7 +193,14 @@
   
       // Сохранение прогресса
       if (slug && page) {
-        localStorage.setItem('lastPage:' + slug, String(page));
+        const savePage = () => {
+          localStorage.setItem('lastPage:' + slug, String(page));
+          localStorage.setItem('lastVisit:' + slug, String(Date.now()));
+        };
+        savePage();
+        window.addEventListener('pageshow', event => {
+          if (event.persisted) savePage();
+        });
       }
     }
   

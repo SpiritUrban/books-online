@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <title>ПЕРЕХІД</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#101b32"/><stop offset="1" stop-color="#143f48"/>
+    </linearGradient>
+    <linearGradient id="dawn" x2="0" y2="1">
+      <stop stop-color="#ffd899"/><stop offset="1" stop-color="#ef7254"/>
+    </linearGradient>
+    <path id="arch" d="M0 0 V-208 a210 210 0 0 1 420 0 V0" fill="none" stroke="#9adfd3" stroke-width="2"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H600V900H0Z"/>
+  <g text-anchor="middle" font-family="Arial, sans-serif" fill="#fff3da">
+    <text x="300" y="89" font-size="21" letter-spacing="6">ВІТАЛІЙ ДЯЧУК</text>
+    <text x="300" y="222" font-size="102" font-weight="bold" letter-spacing="4">ПЕРЕХІД</text>
+  </g>
+  <g transform="translate(90 725)">
+    <use href="#arch"/><use href="#arch" transform="translate(17) scale(.94)"/>
+    <use href="#arch" transform="translate(34) scale(.88)"/><use href="#arch" transform="translate(51) scale(.82)"/>
+    <use href="#arch" transform="translate(68) scale(.76)"/><use href="#arch" transform="translate(85) scale(.7)"/>
+    <use href="#arch" transform="translate(102) scale(.64)"/><use href="#arch" transform="translate(119) scale(.58)"/>
+    <use href="#arch" transform="translate(136) scale(.52)"/><use href="#arch" transform="translate(153) scale(.46)"/>
+    <circle cx="256" cy="-84" r="70" fill="url(#dawn)"/>
+  </g>
+  <path fill="#0a1d30" d="M0 621L235 715 600 632V900H0Z"/>
+  <path d="M324 698h34L515 900H20Z" fill="#ef9473"/>
+  <path stroke="#0a1d30" stroke-width="9" d="M0 877H600M0 832H600M0 795H600M0 766H600M0 743H600M0 725H600M0 711H600"/>
+</svg>

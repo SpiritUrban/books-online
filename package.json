@@ -27,10 +27,13 @@
     "img:opt": "node scripts/optimize-images.js",
     "img:opt:covers": "node scripts/optimize-images.js --only=covers",
     "img:opt:heroes": "node scripts/optimize-images.js --only=heroes",
-    "img:webp": "node scripts/optimize-images.js --webp"
+    "img:webp": "node scripts/optimize-images.js --webp",
+    "build:perekhid": "node scripts/build-perekhid.js",
+    "check:perekhid": "node scripts/check-perekhid.js"
   },
   "devDependencies": {
     "live-server": "^1.2.2",
+    "marked": "^15.0.12",
     "sharp": "^0.34.3"
   },
   "engines": {

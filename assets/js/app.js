@@ -42,7 +42,12 @@
   
     const pageType = document.body.getAttribute('data-page');
     if(pageType === 'catalog') initCatalog();
-    if(pageType === 'book-landing') initBookLanding();
+    if(pageType === 'book-landing') {
+      initBookLanding();
+      window.addEventListener('pageshow', event => {
+        if (event.persisted && document.body.hasAttribute('data-static-book')) initBookLanding();
+      });
+    }
     if(pageType === 'reader') {
         // Wait for reader.js to finish DOM setup
         document.addEventListener('reader:ready', initReader, { once: true });
@@ -90,16 +95,19 @@
     }
   
     function renderCard(b) {
-      const progress = Math.min(100, Math.round(((Number(localStorage.getItem('lastPage:'+b.slug)||1)-1)/Number(b.pagesTotal||1))*100));
+      const total = b.pagesTotal || b.pages;
+      const last = Math.min(total, Number(localStorage.getItem('lastPage:'+b.slug)) || 0);
+      const progress = last ? Math.round(last / total * 100) : 0;
+      const uk = b.lang === 'uk';
       return `<article class="book-card" data-tags="${(b.tags||[]).join(' ')}">
-        <div class="cover">
+        <a class="cover" href="books/${b.slug}/">
           <img class="thumb"
                src="${b.cover || `books/${b.slug}/img/cover.jpg`}" 
-               alt="Обложка ${b.title}" 
+               alt="${b.title}"
                loading="lazy"
                onerror="this.onerror=null;this.src='assets/img/cover-placeholder.jpg'"
           >
-        </div>
+        </a>
         <div class="body">
           <h3>${b.title}</h3>
           <p>${b.subtitle||''}</p>
@@ -107,8 +115,8 @@
         </div>
         <div class="progress" title="Прогресс чтения: ${progress}%"><span data-w="${progress}"></span></div>
         <div class="body">
-          <a class="btn" href="${'books/'+b.slug+'/'}">Открыть</a>
-          <a class="btn btn-ghost" href="${'books/'+b.slug+'/pages/'+String(localStorage.getItem('lastPage:'+b.slug)||'001').padStart(3,'0')+'.html'}">Продолжить</a>
+          <a class="btn" href="${'books/'+b.slug+'/'}">${uk ? 'Відкрити' : 'Открыть'}</a>
+          <a class="btn btn-ghost" href="${'books/'+b.slug+'/pages/'+String(last || 1).padStart(3,'0')+'.html'}">${uk ? (last ? 'Продовжити' : 'Читати') : 'Продолжить'}</a>
         </div>
       </article>`;
   }
@@ -174,6 +182,22 @@
   
     function initBookLanding(){
       const slug = document.body.getAttribute('data-slug');
+      if (document.body.hasAttribute('data-static-book')) {
+        const last = Number(localStorage.getItem('lastPage:' + slug));
+        if (Number.isInteger(last) && last > 0 && last <= Number(document.body.dataset.total)) {
+          qs('#toc [aria-current]')?.removeAttribute('aria-current');
+          const resume = qs('#continueReading');
+          resume.href = 'pages/' + String(last).padStart(3, '0') + '.html';
+          resume.textContent = 'Продовжити · ' + last;
+          resume.hidden = false;
+          const current = qs('#toc a[href="' + resume.getAttribute('href') + '"]');
+          if (current) {
+            current.closest('details').open = true;
+            current.setAttribute('aria-current', 'page');
+          }
+        }
+        return;
+      }
       const metaPath = `./book.json`;
       
       // Save book metadata for continue reading

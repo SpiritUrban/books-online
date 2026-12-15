@@ -1,14 +1,36 @@
 [
   {
+    "slug": "perekhid",
+    "title": "ПЕРЕХІД",
+    "subtitle": "Як помічати звичні реакції, перевіряти очікування й змінювати поведінку",
+    "cover": "books/perekhid/img/cover.svg",
+    "tags": [
+      "психологія",
+      "саморегуляція",
+      "звички"
+    ],
+    "year": 2026,
+    "status": "online",
+    "pages": 59,
+    "pagesTotal": 59,
+    "url": "books/perekhid/",
+    "lang": "uk"
+  },
+  {
     "slug": "uchebnik-novoe-programmirovanie-ii",
     "title": "Учебник: Новое программирование — работа с ИИ",
     "subtitle": "Владение ИИ как новым языком: уровни, методики, практики",
     "cover": "books/uchebnik-novoe-programmirovanie-ii/img/cover.jpg",
-    "tags": ["ИИ", "методологии", "промптинг", "обучение", "диалоговые архитектуры"],
+    "tags": [
+      "ИИ",
+      "методологии",
+      "промптинг",
+      "обучение",
+      "диалоговые архитектуры"
+    ],
     "year": 2025,
     "status": "online",
     "pages": 20,
     "url": "books/uchebnik-novoe-programmirovanie-ii/"
   }
-  
 ]

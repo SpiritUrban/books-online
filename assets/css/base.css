@@ -341,3 +341,9 @@
     /* Utilities */
     .hidden{display:none !important}
     .small{font-size:.9rem;color:var(--muted)}
+.book-card .cover img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.book-card .progress { margin-top: auto; }
+.book-card .body:last-child { display: flex; gap: 6px; flex-wrap: wrap; }
+.book-card .btn { padding-inline: 12px; }
+.catalog-head, .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters .input { min-width: 0; max-width: 100%; }
