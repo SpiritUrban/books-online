@@ -10,6 +10,7 @@
       "звички"
     ],
     "year": 2026,
+    "shortTitle": "Перехід",
     "status": "online",
     "pages": 59,
     "pagesTotal": 59,
@@ -20,17 +21,19 @@
     "slug": "uchebnik-novoe-programmirovanie-ii",
     "title": "Учебник: Новое программирование — работа с ИИ",
     "subtitle": "Владение ИИ как новым языком: уровни, методики, практики",
-    "cover": "books/uchebnik-novoe-programmirovanie-ii/img/cover.jpg",
+    "cover": "books/uchebnik-novoe-programmirovanie-ii/img/cover.webp",
     "tags": [
-      "ИИ",
-      "методологии",
-      "промптинг",
-      "обучение",
-      "диалоговые архитектуры"
+      "штучний інтелект",
+      "програмування",
+      "навчання"
     ],
     "year": 2025,
     "status": "online",
-    "pages": 20,
-    "url": "books/uchebnik-novoe-programmirovanie-ii/"
+    "pages": 3,
+    "url": "books/uchebnik-novoe-programmirovanie-ii/",
+    "lang": "ru",
+    "shortTitle": "Новое программирование",
+    "summary": "Підручник про роботу з ШІ — від першого запиту до проєктування діалогів.",
+    "pagesTotal": 3
   }
 ]

@@ -1,43 +1,23 @@
-# 📚 Books Online — NASTAVNIK series & more
+# Vitalik Books
 
-**Personal online library of Vitalik’s books.**  
-A place where my works are collected and published for open online reading:  
-the **“NASTAVNIK”** series, essays, practices, philosophy, and more.
+[Авторська бібліотека](https://spiriturban.github.io/books-online/) зі статичним каталогом і читалкою. Браузер зберігає вибрану тему, розмір тексту, закладки та прогрес читання локально.
 
----
+## Локальний запуск
 
-## 🌐 Live site
-👉 [https://spiriturban.github.io/books-online/](https://spiriturban.github.io/books-online/)
-
----
-
-## ✨ Features
-- 📖 **Catalog of books** — covers, tags, search & filter.  
-- 📝 **Landing pages** — book description, hero images, TOC.  
-- 📚 **Reading mode** — page by page, with navigation & progress bar.  
-- 🎨 **Dark / light themes** + adjustable font size.  
-- 💾 **Local progress saving** (continue where you stopped).  
-- 📤 **Extras** — links to PDF/EPUB and Telegram updates.
-
----
-
-## 📂 Repository structure
-
+```sh
+npm ci
+npm run build
+npm run check:perekhid
+npm run dev
 ```
 
-/ (root)
-index.html                → catalog of books
-/assets/                  → shared CSS, JS, images
-/data/books.json          → book registry
-/books/
-/nastavnik-11/
-index.html            → landing page of the book
-book.json             → metadata of the book
-/pages/               → HTML pages of the book
-/img/                 → illustrations, cover, hero
-/extras/              → PDF, EPUB, etc.
+Відкрийте [каталог](http://localhost:5500/). Після змін у джерелах книг або спільному шаблоні повторіть `npm run build`. Команда перезаписує сторінки обох книг і їхні готові статті в `pages/`.
 
-````
+## Де редагувати сайт
+
+- Каталог використовує `index.html`, `data/books.json` і `assets/js/app.js`.
+- Спільний шаблон книг і читалки міститься в `scripts/render-book.js`, поведінка читалки — в `assets/js/reader.js`, стилі — в `assets/css/`.
+- Для підручника редагуйте HTML у `books/uchebnik-novoe-programmirovanie-ii/chapters/`. Додавайте готові статті до `toc` у сусідньому `book.json`, оновлюйте `pagesTotal` і запис у каталозі. Номер сторінки відповідає імені файлу, наприклад `003.html`.
 
 ## «ПЕРЕХІД»
 

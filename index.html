@@ -1,135 +1,61 @@
 <!doctype html>
-<html lang="ru">
-
+<html lang="uk">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    
-    <title>Книги Виталика — каталог</title>
-    <meta name="description" content="Онлайн-библиотека Виталика: книги серии НАСТАВНИК и другие проекты. Читайте онлайн, сохраняйте прогресс, подписывайтесь на обновления." />
-    <link rel="canonical" href="https://spiriturban.github.io/books-online/" />
-    
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Books Online" />
-    <meta property="og:title" content="Книги Виталика — каталог" />
-    <meta property="og:description" content="Онлайн-библиотека Виталика: книги серии НАСТАВНИК и другие проекты. Читайте онлайн, сохраняйте прогресс, подписывайтесь на обновления." />
-    <meta property="og:url" content="https://spiriturban.github.io/books-online/" />
-    <meta property="og:image" content="https://spiriturban.github.io/books-online/assets/img/cover.jpg" />
-    <meta property="og:locale" content="ru_RU" />
-    <meta property="og:locale:alternate" content="uk_UA" />
-    <meta property="og:locale:alternate" content="en_US" />
-    
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    
-    <!-- Favicon -->
-    <link rel="icon" href="favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="stylesheet" href="assets/css/base.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    
-    <!-- JSON-LD -->
-    <script type="application/ld+json">
-    {
-      "@context":"https://schema.org",
-      "@type":"WebSite",
-      "name":"Books Online",
-      "url":"https://spiriturban.github.io/books-online/"
-    }
-    </script>
-    
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бібліотека Віталія Дячука · Vitalik Books</title>
+  <meta name="description" content="Читайте українською та російською авторські книги Віталія Дячука про психологію, саморегуляцію та штучний інтелект.">
+  <link rel="canonical" href="https://spiriturban.github.io/books-online/">
+  <meta property="og:title" content="Бібліотека Віталія Дячука">
+  <meta property="og:image" content="https://spiriturban.github.io/books-online/assets/img/mountains.webp">
+  <link rel="icon" href="assets/img/mark.svg">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <script src="assets/js/app.js" defer></script>
 </head>
-
 <body data-page="catalog">
-    <header class="site-header">
-        <div class="container header-inner">
-            <div class="brand">
-                <div class="brand-avatar">
-                    <img src="assets/img/author-avatar.jpg" alt="Виталик" class="avatar-small" />
-                </div>
-                <div class="brand-text">
-                    <a href="./"><strong>VITALIK BOOKS</strong></a>
-                    <span class="tagline">онлайн-чтение • серия «НАСТАВНИК» • эссе, практика, философия</span>
-                </div>
-            </div>
-            <nav class="actions">
-                <button id="themeToggle" class="btn btn-ghost" aria-label="Переключить тему">🌓</button>
-            </nav>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./"><img src="assets/img/mark.svg" alt="">Vitalik Books</a>
+      <nav class="tabs" aria-label="Бібліотека">
+        <a href="#catalog" aria-current="page">Книги</a>
+        <a href="#saved">Збережені<span id="savedCount"></span></a>
+        <a href="#author">Про автора</a>
+      </nav>
+      <div class="actions">
+        <button class="icon" id="themeToggle" aria-label="Змінити тему"></button>
+        <a class="telegram" href="https://t.me/oooclanoooo" target="_blank" rel="noopener noreferrer" aria-label="Telegram автора">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.8 4.2c-.2-.9-.9-1.1-2.1-.6L2.5 10.3c-1.2.5-1.2 1.2-.2 1.6l4.6 1.5 10.5-6.6c.5-.3.9-.1.5.3l-8.5 7.6 0 0 6.8 5.1q2 1.5 2.5-.8z"/></svg>Telegram
+        </a>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Бібліотека<br><em>Віталія Дячука</em></h1>
+        <p>Авторські книги про психологію, звички та роботу зі штучним інтелектом.</p>
+        <a id="continueReadingBtn" class="btn" href="#catalog">До книг <span data-icon="down"></span></a>
+      </div>
+      <img fetchpriority="high" class="illustration" src="assets/img/mountains.webp" width="1881" height="836" alt="">
+    </section>
+    <section id="catalog">
+      <div class="catalog-head">
+        <h2><span id="shelfTitle">Усі книги</span> <small id="count"></small></h2>
+        <div class="filters">
+          <label><span data-icon="search"></span><input id="search" type="search" placeholder="Пошук книг і розділів" aria-label="Пошук книг і розділів"></label>
+          <label><span data-icon="filter"></span><select id="tagFilter" aria-label="Тема"><option value="">Усі теми</option></select><span data-icon="chevron"></span></label>
         </div>
-    </header>
-
-
-    <main class="container">
-        <section class="hero">
-            <div class="hero-content">
-                <h1>Библиотека Виталика</h1>
-                <p class="lead">Живые книги про разработку, мышление, практики и путь. Читай онлайн, сохраняй прогресс,
-                    подписывайся на новые главы.</p>
-                <div class="cta-row">
-                    <a class="btn" href="#catalog">Перейти к книгам</a>
-                    <a class="btn btn-ghost" href="https://t.me/oooclanoooo" target="_blank" rel="noopener">Подписаться в Telegram</a>
-                    <a id="continueReadingBtn" class="btn btn-primary" href="#" style="display: none;">
-                        Продолжить чтение →
-                    </a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <img src="assets/img/cover-placeholder.jpg" alt="Книги Виталика" loading="lazy" />
-                <!-- <img src="assets/img/cover.jpg" onerror="this.onerror=null;this.src='assets/img/cover-placeholder.jpg';" alt="Книги Виталика" loading="lazy" /> -->
-
-            </div>
-        </section>
-
-
-        <section id="catalog" class="catalog">
-            <div class="catalog-head">
-                <h2>Книги</h2>
-                <div class="filters">
-                    <input id="search" class="input" type="search" placeholder="Поиск по названию, тегам…" />
-                    <select id="tagFilter" class="input">
-                        <option value="">Все теги</option>
-                    </select>
-                </div>
-            </div>
-            <div id="booksGrid" class="grid"></div>
-        </section>
-    </main>
-
-
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <div class="footer-about">
-                <img src="assets/img/author-avatar.jpg" alt="Виталик" class="avatar-tiny" />
-                <div>
-                    <div class="author-name">Виталик</div>
-                    <div class="copyright">© <span id="year"></span> Авторство и права защищены</div>
-                </div>
-            </div>
-            <div class="footer-links">
-                <a href="https://www.youtube.com/@strongest8359" target="_blank" rel="noopener noreferrer" class="social-link">
-                    <svg class="social-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                        <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.46 3.5 12 3.5 12 3.5s-7.46 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.92.55 9.38.55 9.38.55s7.46 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14 31.9 31.9 0 0 0 .5-5.81 31.9 31.9 0 0 0-.5-5.81zM9.6 15.5V8.5l6.4 3.5-6.4 3.5z"></path>
-                    </svg>
-                    YouTube
-                </a>
-                <a href="https://t.me/oooclanoooo" target="_blank" rel="noopener noreferrer" class="social-link">
-                    <svg class="svg-icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M512 16C238 16 16 238 16 512s222 496 496 496 496-222 496-496S786 16 512 16z m243.6 339.8l-81.4 383.6c-6 27.2-22.2 33.8-44.8 21l-124-91.4-59.8 57.6c-6.6 6.6-12.2 12.2-25 12.2l8.8-126.2 229.8-207.6c10-8.8-2.2-13.8-15.4-5l-284 178.8-122.4-38.2c-26.6-8.4-27.2-26.6 5.6-39.4l478.2-184.4c22.2-8 41.6 5.4 34.4 39z" fill="" /></svg>
-                    Telegram
-                </a>
-                <a href="#" id="toTop" class="back-to-top">
-                    <svg class="social-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                        <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6 1.41 1.41z"></path>
-                    </svg>
-                    Наверх
-                </a>
-            </div>
-        </div>
-    </footer>
-
-
-    <script src="assets/js/app.js" defer></script>
+      </div>
+      <div id="booksGrid" aria-live="polite"></div>
+      <noscript><a href="books/perekhid/">Перехід</a> · <a href="books/uchebnik-novoe-programmirovanie-ii/">Новое программирование</a></noscript>
+    </section>
+    <section id="author">
+      <img src="assets/img/avatar.webp" alt="Віталій Дячук" width="96" height="96">
+      <div><h2>Про автора</h2>
+      <p>Я Віталій Дячук. Пишу про те, як ми вчимося, змінюємо звички й працюємо зі штучним інтелектом. Публікую книги розділ за розділом. Усі доступні тексти можна читати безкоштовно.</p>
+      <a href="https://t.me/oooclanoooo">Telegram ↗</a> <a href="https://www.youtube.com/@strongest8359">YouTube ↗</a></div>
+    </section>
+  </main>
+  <footer class="container footer-inner"><span>© <span id="year"></span> Віталій Дячук</span><a href="#">Нагору ↑</a></footer>
 </body>
-
 </html>
