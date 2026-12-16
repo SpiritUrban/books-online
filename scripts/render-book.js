@@ -28,7 +28,7 @@ module.exports = function renderBook({slug, book, pages, lang}) {
 <section class="narration" aria-label="Аудіокнига">
 <strong>${current?'Слухати сторінку':scope}</strong>
 <small>Емілі · ШІ-озвучення · ${tracks.length} стор.</small>
-${shortcuts}<select aria-label="Сторінка для прослуховування">${options}</select>
+${shortcuts && groups.length > 4 ? `<details class="audio-chapters"><summary>Слухати з розділу</summary><div>${shortcuts}</div></details>` : shortcuts}<select aria-label="Сторінка для прослуховування">${options}</select>
 <audio controls preload="metadata" aria-label="Відтворення аудіокниги"></audio>
 <label><input type="checkbox"${current?'':' checked'}> Слухати далі автоматично</label>
 <a hidden>Читати сторінку</a>

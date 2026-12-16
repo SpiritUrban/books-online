@@ -6,19 +6,14 @@ const dir = path.resolve(__dirname, '../books/perekhid');
 const book = require(path.join(dir, 'book.json'));
 const script = fs.readFileSync(path.resolve(__dirname, '../assets/js/audio.js'), 'utf8');
 const num = n => String(n).padStart(3, '0') + '.html';
-const required = book.toc.filter(g => g.label === 'Вступ' || /^Розділ (\d+)/.test(g.label) &&
-  Number(g.label.match(/\d+/)[0]) >= 8).flatMap(g => g.articles.map(entry => String(entry.page)));
 const tracks = [];
 for (let i=1; i<=book.pagesTotal; i++) {
   const html = fs.readFileSync(path.join(dir, 'pages', num(i)), 'utf8');
   const mp3 = path.join(dir, 'audio', num(i).replace('.html','.mp3'));
-  const present = fs.existsSync(mp3);
-  if (required.includes(String(i))) assert.ok(present, mp3);
-  assert.equal(html.includes('assets/js/audio.js'), present);
-  if (present) {
-    tracks.push(String(i));
-    assert.ok(html.includes(`value="${i}" selected`));
-  }
+  assert.ok(fs.existsSync(mp3) && fs.statSync(mp3).size > 0, 'Немає аудіо для сторінки ' + i);
+  assert.ok(html.includes('assets/js/audio.js'), num(i));
+  tracks.push(String(i));
+  assert.ok(html.includes(`value="${i}" selected`));
 }
 const landing = fs.readFileSync(path.join(dir,'index.html'), 'utf8');
 assert.deepEqual(Array.from(landing.matchAll(/<option value="(\d+)"/g), m => m[1]), tracks);
@@ -60,11 +55,10 @@ assert.equal(resumed.audio.currentTime,22);
 assert.equal(resumed.a.href,'pages/002.html');
 resumed['[data-restart]'].onclick();
 assert.equal(resumed.audio.src,'audio/001.mp3');
-if (!tracks.includes('19')) {
-  resumed.select.value='18';
-  resumed.audio.onended();
-  assert.equal(resumed.select.value,'18');
-}
+resumed.select.value='18';
+resumed.audio.onended();
+assert.equal(resumed.select.value,'19');
+assert.equal(resumed.audio.src,'audio/019.mp3');
 for (const button of resumed.chapters) {
   button.onclick();
   const start = button.dataset.start;
@@ -73,7 +67,7 @@ for (const button of resumed.chapters) {
   resumed.audio.onended();
   assert.equal(resumed.select.value, tracks.includes(next) ? next : start);
 }
-// A continuous recording can cross a chapter boundary, but never a missing page.
+// All published pages must play in order, including chapter boundaries.
 for (const track of tracks) {
   resumed.select.value = track;
   resumed.audio.onended();
