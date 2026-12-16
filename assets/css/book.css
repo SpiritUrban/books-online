@@ -67,3 +67,18 @@ body:has(dialog[open]) {overflow:hidden}
   .brand span {display:none}
   .reader-article :is(ol,ul) {padding-left:1.25em}
 }
+
+.narration {
+  margin:24px 0; padding:16px; background:var(--soft); border-radius:16px;
+  display:flex; align-items:center; gap:10px 16px; flex-wrap:wrap;
+  font:600 .9rem/1.5 var(--sans); min-width:0;
+}
+.narration strong {font-size:1rem}
+.narration small {color:var(--muted)}
+.narration select,.narration audio {width:100%;min-width:0}
+.narration select {background:var(--card);padding:9px;border:1px solid var(--line);border-radius:8px}
+.narration input {accent-color:var(--accent);vertical-align:middle}
+.narration a {color:var(--accent)}
+.narration span:empty {display:none}
+.book-intro > div {min-width:0}
+.narration button {color:var(--accent);text-decoration:underline;text-underline-offset:.24em;min-height:36px}

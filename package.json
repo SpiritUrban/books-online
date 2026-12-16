@@ -29,6 +29,7 @@
     "img:opt:heroes": "node scripts/optimize-images.js --only=heroes",
     "img:webp": "node scripts/optimize-images.js --webp",
     "build:perekhid": "node scripts/build-perekhid.js",
+    "audio:chapter": "node scripts/narrate-chapter.js",
     "check:perekhid": "node scripts/check-perekhid.js",
     "build": "npm run build:perekhid && node scripts/build-textbook.js"
   },

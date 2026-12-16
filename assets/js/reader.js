@@ -47,7 +47,7 @@
   }
   const keys={ArrowLeft:'#prevBtn',ArrowRight:'#nextBtn',t:'#themeToggle','+':'#fontPlus','=':'#fontPlus','-':'#fontMinus'};
   window.addEventListener('keydown',e=>{
-    if(drawer.open||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.('.table-scroll,input,textarea,select')) return;
+    if(drawer.open||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.('.table-scroll,audio,input,textarea,select')) return;
     if(Object.hasOwn(keys,e.key)) $(keys[e.key])?.click();
   });
 })();

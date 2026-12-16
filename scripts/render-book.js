@@ -7,6 +7,36 @@ module.exports = function renderBook({slug, book, pages, lang}) {
   const {title, subtitle, description, cover, author, toc, pagesTotal} = book;
   if (pages.length !== pagesTotal) throw Error('Кількість сторінок не збігається зі змістом');
   const dir = path.resolve(__dirname, '../books', slug);
+  const tracks = pages.filter(({page}) =>
+    fs.existsSync(path.join(dir, 'audio', fileName(page).replace('.html', '.mp3'))));
+  function player(current = 0) {
+    if (!tracks.length || (current && !tracks.some(t => t.page === current))) return '';
+    const groups = toc.map(group => ({
+      label: group.label,
+      items: tracks.filter(t => group.articles?.some(a => a.page === t.page) || (!group.articles && group.page === t.page))
+    })).filter(g => g.items.length);
+    const option = ({page,label}) =>
+      `<option value="${page}"${current===page?' selected':''}>${page}. ${esc(label)}</option>`;
+    const options = groups.length ? groups.map(({label,items}) =>
+      `<optgroup label="${esc(label)}">${items.map(option).join('')}</optgroup>`).join('') : tracks.map(option).join('');
+    const shortcuts = current ? '' : groups.map(({label,items}) => {
+      const name = label.split('.')[0].toLowerCase();
+      return `<button type="button" data-start="${items[0].page}">Слухати ${esc(name)}</button>`;
+    }).join('');
+    const scope = tracks.length === pagesTotal ? 'Слухати книгу' : 'Аудіокнига';
+    return `
+<section class="narration" aria-label="Аудіокнига">
+<strong>${current?'Слухати сторінку':scope}</strong>
+<small>Емілі · ШІ-озвучення · ${tracks.length} стор.</small>
+${shortcuts}<select aria-label="Сторінка для прослуховування">${options}</select>
+<audio controls preload="metadata" aria-label="Відтворення аудіокниги"></audio>
+<label><input type="checkbox"${current?'':' checked'}> Слухати далі автоматично</label>
+<a hidden>Читати сторінку</a>
+<button type="button" data-restart>З початку ${current?'сторінки':'аудіокниги'}</button>
+<span role="status"></span>
+</section>
+<script defer src="${current?'../../../':'../../'}assets/js/audio.js"></script>`;
+  }
   const save = `<button class="icon" data-save="${slug}" data-name="${esc(title)}" aria-label="Зберегти книгу"></button>`;
   const contents = toc.map((g,i) => {
     if (!g.articles) return `<a class="chapter" lang="${lang}" href="pages/${fileName(g.page)}">${esc(g.label)} →</a>`;
@@ -58,7 +88,7 @@ ${main}
 <p class="subtitle" lang="${lang}">${esc(subtitle)}</p>
 <p lang="${lang}">${esc(description)}</p>
 <div class="buttons"><a id="continueReading" class="btn" hidden>Продовжити</a>
-<a class="btn" href="pages/001.html">Читати з початку <span data-icon="arrow"></span></a><a href="#toc">До змісту ↓</a></div>
+<a class="btn" href="pages/001.html">Читати з початку <span data-icon="arrow"></span></a><a href="#toc">До змісту ↓</a></div>${player()}
 </div></section>
 <section id="toc"><h2>Зміст</h2>${contents}</section>
 </main>`;
@@ -69,7 +99,7 @@ ${main}
     const article=`<main class="container reading">
 <a class="kicker" href="../" lang="${lang}">${esc(title)}</a>${group?' · '+esc(group.label):''}
 <div class="meter">Сторінка ${page} із ${pagesTotal}
-<progress value="${page}" max="${pagesTotal}" aria-label="Прогрес читання"></progress></div>
+<progress value="${page}" max="${pagesTotal}" aria-label="Прогрес читання"></progress></div>${player(page)}
 <article class="reader-article" lang="${lang}"><h1>${esc(label)}</h1>
 ${content}</article>
 ${page===pagesTotal?'<p>Ви прочитали всі доступні сторінки. Книга ще пишеться.</p>':''}
