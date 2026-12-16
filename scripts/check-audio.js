@@ -26,6 +26,11 @@ assert.deepEqual(Array.from(landing.matchAll(/<option value="(\d+)"/g), m => m[1
 // Exercise playback events without relying on a system audio device.
 const memory = new Map();
 const library = {num, get:k=>memory.get(k), put:(k,v)=>memory.set(k,v)};
+const starts = Array.from(landing.matchAll(/data-start="(\d+)"/g), match => match[1]);
+assert.deepEqual(starts, book.toc.map(group =>
+  group.articles.find(item => tracks.includes(String(item.page)))?.page
+).filter(Boolean).map(String));
+
 function mount(page='book-landing') {
   const select = {
     options: tracks.map(value => ({value})), length: tracks.length,
@@ -37,8 +42,8 @@ function mount(page='book-landing') {
     duration: 90, currentTime: 0, paused: true,
     async play() {this.paused=false;}
   };
-  const controls = {audio, select, input:{checked:page==='book-landing'}, '[data-restart]':{}, chapter:{dataset:{start:'60'} }, a:{}, '[role=status]':{}};
-  const document = {body:{dataset:{page,slug:'perekhid'}}, querySelector:()=>({querySelector:s=>controls[s],querySelectorAll:()=>[controls.chapter]})};
+  const controls = {audio, select, input:{checked:page==='book-landing'}, '[data-restart]':{}, chapters:starts.map(start => ({dataset:{start}})), a:{}, '[role=status]':{}};
+  const document = {body:{dataset:{page,slug:'perekhid'}}, querySelector:()=>({querySelector:s=>controls[s],querySelectorAll:s=>s==='[data-start]' ? controls.chapters : []})};
   vm.runInNewContext(script,{window:{library},document});
   audio.onloadedmetadata();
   return controls;
@@ -60,11 +65,21 @@ if (!tracks.includes('19')) {
   resumed.audio.onended();
   assert.equal(resumed.select.value,'18');
 }
-assert.ok(landing.includes('data-start="60"'));
-resumed.chapter.onclick();
-assert.equal(resumed.audio.src,'audio/060.mp3');
-resumed.audio.onended();
-assert.equal(resumed.audio.src,'audio/061.mp3');
+for (const button of resumed.chapters) {
+  button.onclick();
+  const start = button.dataset.start;
+  assert.equal(resumed.audio.src, 'audio/' + start.padStart(3,'0') + '.mp3');
+  const next = String(Number(start) + 1);
+  resumed.audio.onended();
+  assert.equal(resumed.select.value, tracks.includes(next) ? next : start);
+}
+// A continuous recording can cross a chapter boundary, but never a missing page.
+for (const track of tracks) {
+  resumed.select.value = track;
+  resumed.audio.onended();
+  const next = String(Number(track) + 1);
+  assert.equal(resumed.select.value, tracks.includes(next) ? next : track);
+}
 const single=mount('3');
 assert.equal(single.audio.src,'../audio/003.mp3');
 single.audio.onended();
